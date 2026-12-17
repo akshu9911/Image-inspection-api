@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: inspection
+      POSTGRES_DB: inspection
+      # No password is committed. The database publishes no port, so only the
+      # api container can reach it. Set a real password before any deployment.
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inspection -d inspection"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://inspection@db:5432/inspection
+      UPLOAD_DIR: /data/uploads
+      MAX_PEOPLE: ${MAX_PEOPLE:-5}
+      DEFAULT_CONF: ${DEFAULT_CONF:-0.25}
+      NMS_IOU: ${NMS_IOU:-0.45}
+      MODEL_NAME: ${MODEL_NAME:-yolo11n.pt}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  uploads:

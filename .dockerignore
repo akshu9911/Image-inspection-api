@@ -1,0 +1,12 @@
+.venv
+.git
+.env
+*.db
+*.pt
+weights
+uploads
+data
+eval
+tests
+**/__pycache__
+.pytest_cache

@@ -1,0 +1,18 @@
+# secrets and local configuration
+.env
+
+# model weights (downloaded automatically)
+*.pt
+*.onnx
+weights/
+
+# databases and uploaded images
+*.db
+*.sqlite3
+uploads/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

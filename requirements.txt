@@ -1,0 +1,24 @@
+# CPU-only PyTorch wheels: avoids the multi-GB CUDA download.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.2+cpu
+ultralytics==8.4.239
+
+# API
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.15.0
+python-multipart==0.0.32
+
+# Database
+SQLAlchemy==2.0.59
+psycopg[binary]==3.3.10
+
+# Images
+numpy==2.2.6
+pillow==12.3.0
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0
